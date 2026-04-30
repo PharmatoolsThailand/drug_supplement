@@ -165,6 +165,13 @@ function handleSearch() {
         return matchName || matchIndications || matchPrecautions;
     });
 
+    // 🟢 คำสั่งเรียงลำดับข้อมูล A-Z และ ก-ฮ (อ้างอิงจากฟิลด์ name)
+    filteredData.sort((a, b) => {
+        const nameA = a.name || '';
+        const nameB = b.name || '';
+        return nameA.localeCompare(nameB, 'th');
+    });
+
     renderCatalog(filteredData);
 }
 
