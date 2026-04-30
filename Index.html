@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบข้อมูลและเปรียบเทียบอาหารเสริม - สำหรับร้านยา</title>
+    <!-- เรียกใช้ไฟล์ CSS จากโฟลเดอร์ Assets -->
+    <link rel="stylesheet" href="Assets/CSS/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💊 Pharmacy Supplement Catalog</h1>
+            <p>ดูข้อมูลผลิตภัณฑ์ และเลือกรายการเพื่อเปรียบเทียบ (เลือกได้มากกว่า 2 รายการ)</p>
+        </header>
+
+        <!-- ส่วนแสดงแคตตาล็อกสินค้า (หน้าหลัก) -->
+        <section id="catalogSection">
+            <div class="action-bar">
+                <span id="selectedCountText">เลือกแล้ว: 0 รายการ</span>
+                <button id="compareBtn" class="btn-primary" disabled>เปรียบเทียบรายการที่เลือก</button>
+                <!-- ปุ่มลิงก์ไปหน้า Admin (ปรับดีไซน์ไม่ให้เด่นเกินไป) -->
+            </div>
+
+            <!-- ช่องค้นหา (มีปุ่มล้าง) และปุ่มตั้งค่าขั้นสูง -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" placeholder="🔍 ค้นหาชื่อยา, ส่วนประกอบ หรือข้อบ่งชี้...">
+                    <button id="clearSearchBtn" class="clear-btn hidden">&times;</button>
+                </div>
+                <button id="settingsBtn" class="btn-secondary">⚙️ ตั้งค่าขั้นสูง</button>
+                <button class="btn-admin-top" onclick="initDataSync()">
+                    ⚙️ จัดการฐานข้อมูล
+                </button>
+            </div>
+
+            <!-- พื้นที่แสดงการ์ดยา -->
+            <div id="catalogGrid" class="catalog-grid">
+                <!-- การ์ดสินค้าจะถูกสร้างที่นี่ด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- ส่วนแสดงผลการเปรียบเทียบ (ซ่อนไว้ตอนแรก จะโชว์เมื่อกดเปรียบเทียบ) -->
+        <section id="resultSection" class="hidden">
+            <div class="action-bar">
+                <h2>📊 ตารางเปรียบเทียบผลิตภัณฑ์</h2>
+                <button id="backBtn" class="btn-secondary">⬅️ กลับไปหน้าแคตตาล็อก</button>
+            </div>
+
+            <div class="table-responsive">
+                <table id="comparisonTable" class="compare-table">
+                    <thead>
+                        <tr id="tableHeadRow">
+                            <th>หัวข้อการเปรียบเทียบ</th>
+                            <!-- ชื่อสินค้าที่เลือกจะถูกเพิ่มที่นี่ -->
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- ข้อมูลตารางจะถูกเพิ่มที่นี่ -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ส่วนของ Popup (Modal) ต่างๆ ที่จะเด้งขึ้นมา -->
+    <!-- ========================================== -->
+
+    <!-- 1. Modal สำหรับดูข้อมูลเดี่ยว (Popup ตารางข้อมูลยา) -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-content">
+            <!-- ส่วนหัว Modal -->
+            <div class="modal-header">
+                <h2 id="modalTitle">รายละเอียดผลิตภัณฑ์</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <!-- ส่วนเนื้อหา Modal -->
+            <div id="modalBody" class="modal-body">
+                <!-- ข้อมูลจะถูกเติมด้วย JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal สำหรับตั้งค่าขั้นสูง (จัดการสต๊อกร้าน) -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ ตั้งค่าขั้นสูง (จัดการสต๊อกร้าน)</h2>
+                <span class="close-settings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">
+                    ติ๊กเลือกเฉพาะผลิตภัณฑ์ที่มีจำหน่ายในร้าน ระบบจะซ่อนรายการที่ไม่ได้เลือกออกจากหน้าหลักโดยอัตโนมัติ
+                </p>
+                <div id="stockListContainer" class="stock-list">
+                    <!-- รายการตั้งค่าสต๊อกจะถูกสร้างด้วย JS -->
+                </div>
+                <button id="saveSettingsBtn" class="btn-primary" style="width: 100%; margin-top: 20px;">💾 บันทึกการตั้งค่า</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- เรียกใช้ไฟล์ JavaScript จากโฟลเดอร์ Assets -->
+    <script src="Assets/JS/script.js"></script>
+    <script src="Assets/JS/sys-core.js"></script>
+</body>
+</html>

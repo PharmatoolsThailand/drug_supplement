@@ -1,0 +1,573 @@
+/* =========================================
+   1. VARIABLES (โทนสีสไตล์ Medical App ทันสมัย)
+========================================= */
+:root {
+    --bg-page: #f1f5f9;         /* สีพื้นหลังเว็บ (เทาอมฟ้า สบายตา) */
+    --surface: #ffffff;         /* สีพื้นหลังการ์ด (ขาวล้วน) */
+    --primary: #0284c7;         /* สีฟ้าการแพทย์ (Medical Blue) */
+    --primary-hover: #0369a1;
+    --text-main: #0f172a;       /* สีอักษรหลัก (ดำอมน้ำเงินเข้ม) */
+    --text-muted: #64748b;      /* สีอักษรรอง */
+    --border: #e2e8f0;          /* สีเส้นขอบอ่อนๆ */
+
+    --radius-card: 16px;        /* ความโค้งมนของการ์ด */
+    --radius-btn: 10px;         /* ความโค้งมนของปุ่ม */
+
+    --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   2. HEADER & TYPOGRAPHY
+========================================= */
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   3. SEARCH & CONTROLS (ช่องค้นหาและปุ่ม)
+========================================= */
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-btn);
+    box-shadow: var(--shadow-card);
+}
+
+.search-container {
+    display: flex;
+    gap: 15px;
+    align-items: stretch;
+    margin-bottom: 2rem;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.05rem;
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius-btn);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+    color: var(--text-main);
+}
+
+#searchInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+.clear-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.clear-btn:hover { color: #ef4444; }
+
+#selectedCountText {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+button {
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-btn);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 6px rgba(2, 132, 199, 0.25); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(2, 132, 199, 0.3); }
+.btn-primary:disabled { background: #cbd5e1; box-shadow: none; cursor: not-allowed; transform: none; }
+
+.btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); box-shadow: var(--shadow-card); }
+.btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+.btn-outline {
+    width: 100%;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: var(--primary);
+    margin-top: auto; /* 🟢 ดันปุ่มไปอยู่ล่างสุดของการ์ดเสมอ */
+}
+.btn-outline:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* =========================================
+   4. PRODUCT GRID & CARDS (🟢 จัดเรียงให้ตรงกันเป๊ะ)
+========================================= */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: stretch; /* บังคับให้การ์ดทุกใบสูงเท่ากัน */
+}
+
+.product-card {
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius-card);
+    padding: 24px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+
+    /* 🟢 ใช้ Flexbox ควบคุมการจัดเรียงภายในการ์ด */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: #cbd5e1;
+}
+
+.product-card.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary), var(--shadow-hover);
+    background: #f8fafc;
+}
+
+/* ล็อกความสูงหัวการ์ดให้ชื่อยาบรรทัดเดียวและสองบรรทัดเสมอกัน */
+.card-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    min-height: 95px;
+}
+
+.card-checkbox {
+    accent-color: var(--primary);
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    margin-top: 2px;
+    flex-shrink: 0; /* ป้องกันกล่องติ๊กหดตัว */
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.sub-title {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+/* ล็อกขนาดกรอบรูปภาพยา */
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border);
+}
+
+/* 🟢 เทคนิคสปริง: ดันข้อบ่งชี้ให้กินพื้นที่ว่างที่เหลือ เพื่อให้ย่อหน้าถัดไปโดนดันลงไปขอบล่าง */
+.product-card > div:nth-of-type(2) {
+    flex-grow: 1;
+    margin-bottom: 16px;
+}
+
+/* รูปแบบยา จัดเส้นประคั่นให้ดูสะอาดตา */
+.product-card > div:nth-of-type(3) {
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+    margin-bottom: 20px;
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.card-desc strong {
+    color: var(--text-main);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* =========================================
+   5. MINIMAL TAGS (ป้ายข้อบ่งชี้)
+========================================= */
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tag:hover { transform: scale(1.05); filter: brightness(0.95); }
+
+.tag-color-0 { background: #e0f2fe; color: #0284c7; }
+.tag-color-1 { background: #dcfce7; color: #16a34a; }
+.tag-color-2 { background: #f3e8ff; color: #9333ea; }
+.tag-color-3 { background: #ffedd5; color: #ea580c; }
+.tag-color-4 { background: #fce7f3; color: #db2777; }
+
+/* =========================================
+   6. COMPARISON TABLE (ตารางเปรียบเทียบ)
+========================================= */
+.table-responsive {
+    overflow-x: auto;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+    text-align: left;
+}
+
+.compare-table th, .compare-table td {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+.compare-table th:last-child, .compare-table td:last-child { border-right: none; }
+.compare-table tr:last-child td { border-bottom: none; }
+
+.compare-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.feature-title {
+    font-weight: 700;
+    background: #f1f5f9;
+    width: 200px;
+    min-width: 200px;
+    color: var(--primary);
+}
+
+.table-img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #fff;
+    padding: 5px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+/* =========================================
+   7. MODALS (หน้าต่าง Popup ต่างๆ)
+========================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: var(--surface);
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-card);
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+    font-weight: 700;
+    margin: 0;
+}
+
+.close-modal, .close-settings {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #94a3b8;
+    line-height: 1;
+    transition: color 0.2s;
+    margin-top: -4px;
+}
+
+.close-modal:hover, .close-settings:hover { color: #ef4444; }
+
+.modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.modal-img {
+    width: 100%;
+    max-width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin: 0 auto 1.5rem;
+    display: block;
+    background: #f8fafc;
+    border-radius: var(--radius-btn);
+    padding: 15px;
+    border: 1px solid var(--border);
+}
+
+.modal-drug-name {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius-btn);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.detail-table th, .detail-table td {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.6;
+    vertical-align: top;
+}
+
+.detail-table tr:last-child th, .detail-table tr:last-child td { border-bottom: none; }
+
+.detail-table th {
+    background-color: #f8fafc;
+    color: var(--text-main);
+    font-weight: 700;
+    width: 30%;
+    border-right: 1px solid var(--border);
+}
+
+/* =========================================
+   8. SETTINGS MODAL (จัดการสต๊อก)
+========================================= */
+.stock-list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: #ffffff;
+}
+
+.stock-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.stock-item:hover { background: #f0f9ff; }
+.stock-item:last-child { border-bottom: none; }
+
+.stock-checkbox {
+    accent-color: var(--primary);
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.stock-name {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+/* =========================================
+   9. UTILITIES & RESPONSIVE
+========================================= */
+.hidden { display: none !important; }
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    border: 2px dashed var(--border);
+}
+
+@media (max-width: 768px) {
+    .search-container { flex-direction: column; }
+    #settingsBtn { width: 100%; }
+    .action-bar { flex-direction: column; align-items: stretch; text-align: center; }
+    .detail-table th, .detail-table td { display: block; width: 100%; border-right: none; }
+    .detail-table th { border-bottom: 1px dashed var(--border); }
+}
+
+/* =========================================
+   10. TEXT FORMATTING (รักษารูปแบบการพิมพ์)
+========================================= */
+.preserve-format {
+    white-space: pre-wrap;     /* 🟢 บังคับให้แสดงการกด Enter และเว้นวรรคตามจริง */
+    word-break: break-word;    /* ป้องกันตัวอักษรยาวๆ ล้นทะลุกรอบ */
+    font-family: inherit;
+}
+
+/* =========================================
+   11. CARD ACTIONS (ปุ่มคู่ด้านล่างการ์ด)
+========================================= */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto; /* ดันปุ่มลงไปขอบล่างสุดเสมอ */
+    padding-top: 15px;
+}
+
+.card-actions button {
+    flex: 1; /* บังคับให้ปุ่มกว้างเท่ากัน 50/50 */
+    padding: 0.7rem 0.5rem;
+    font-size: 0.9rem;
+    margin-top: 0;
+}
+
+.btn-edit-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #64748b;
+}
+
+.btn-edit-card:hover {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: white;
+}
+
+/* =========================================
+   12. ADMIN BUTTON (ปุ่มจัดการหลังบ้าน)
+========================================= */
+.btn-admin-top {
+    background-color: #ffffff; /* 🟢 พื้นหลังสีขาวเหมือนปุ่มตั้งค่า */
+    border: 1px solid #e2e8f0; /* สีขอบเท่ากัน */
+    color: #0f172a; /* 🟢 สีตัวหนังสือเข้มขึ้น */
+    padding: 12px 18px; /* ปรับขนาดให้พอดีกับกล่องค้นหาและปุ่มข้างๆ */
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600; /* 🟢 ทำตัวอักษรให้หนาเท่าปุ่มตั้งค่าขั้นสูง */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap; /* ป้องกันข้อความตกบรรทัดเบียดกัน */
+}
+
+.btn-admin-top:hover {
+    background-color: #f8fafc; /* เวลาเอาเมาส์ชี้ให้เป็นสีเทาอ่อนๆ */
+    border-color: #cbd5e1;
+}
