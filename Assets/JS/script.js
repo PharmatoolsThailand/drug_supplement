@@ -254,10 +254,11 @@ function generateComparisonTable() {
         { key: 'image', label: 'รูปภาพ' },
         { key: 'name', label: 'ชื่อยาและส่วนประกอบ' },
         { key: 'indications', label: 'ข้อบ่งชี้' },
+        { key: 'indicationDesc', label: 'คำอธิบายข้อบ่งชี้' },
         { key: 'dosageForm', label: 'รูปแบบของยา' },
         { key: 'howToUse', label: 'วิธีการรับประทาน' },
         { key: 'sideEffects', label: 'ผลข้างเคียง' },
-        { key: 'precautions', label: 'ข้อห้ามใช้และข้อควรระวัง' },
+        { key: 'precautions', label: 'ข้อควรระวัง' },
         { key: 'others', label: 'อื่น ๆ' }
     ];
 
@@ -309,10 +310,11 @@ function openDetailModal(productId) {
         <table class="detail-table">
             <tbody>
                 <tr><th>🎯 ข้อบ่งชี้</th><td>${createTagsHTML(product.indications)}</td></tr>
+                <tr><th>📝 คำอธิบายข้อบ่งชี้</th><td><div class="preserve-format">${product.indicationDesc || '-'}</div></td></tr>
                 <tr><th>💊 รูปแบบของยา</th><td><div class="preserve-format">${product.dosageForm || '-'}</div></td></tr>
                 <tr><th>⏱️ วิธีรับประทาน</th><td><div class="preserve-format">${product.howToUse || '-'}</div></td></tr>
                 <tr><th>⚠️ ผลข้างเคียง</th><td><div class="preserve-format">${product.sideEffects || '-'}</div></td></tr>
-                <tr><th>🛑 ข้อห้าม / ข้อควรระวัง</th><td><div class="preserve-format" style="color: #ef4444; font-weight: 500;">${product.precautions || '-'}</div></td></tr>
+                <tr><th>🛑 ข้อควรระวัง</th><td><div class="preserve-format" style="color: #ef4444; font-weight: 500;">${product.precautions || '-'}</div></td></tr>
                 <tr><th>📝 อื่น ๆ</th><td><div class="preserve-format">${product.others || '-'}</div></td></tr>
             </tbody>
         </table>
